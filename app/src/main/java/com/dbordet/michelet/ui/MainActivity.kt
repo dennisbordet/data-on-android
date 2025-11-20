@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             MicheletTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    val waitingTime = viewModel.state.collectAsStateWithLifecycle().value
+                    val waitingTime = viewModel.state.collectAsStateWithLifecycle("Loading").value
                     Text(text = waitingTime, modifier = Modifier.padding(innerPadding))
                 }
             }

@@ -1,10 +1,16 @@
 package com.dbordet.michelet.data
 
-import retrofit2.http.GET
-import retrofit2.http.Path
+import com.dbordet.michelet.data.siri.SiriRequestDTO
+import com.dbordet.michelet.data.siri.SiriResponseDTO
+import retrofit2.http.Body
+import retrofit2.http.POST
 
 interface WaitingTimeService {
 
-    @GET("tempsattente.json/{station}")
-    suspend fun getWaitingTime(@Path("station") station: String): List<WaitingTimeDTO>
+    /**
+     * Ancienne API Tan : GET tempsattente.json/{station} → JSON.
+     * Nouvelle API Naolib (SIRI) : POST services, corps XML → réponse XML.
+     */
+    @POST("services")
+    suspend fun getStopMonitoring(@Body request: SiriRequestDTO): SiriResponseDTO
 }

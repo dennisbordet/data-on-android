@@ -1,0 +1,140 @@
+<?xml version="1.0" ?>
+<Siri xmlns="http://www.siri.org.uk/siri" xmlns:ns2="http://www.ifopt.org.uk/acsb" xmlns:ns3="http://www.ifopt.org.uk/ifopt" xmlns:ns4="http://datex2.eu/schema/2_0RC1/2_0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.0">
+  <ServiceDelivery>
+    <ResponseTimestamp>2026-12-15T17:15:11.218227786+01:00</ResponseTimestamp>
+    <ProducerRef>OKI</ProducerRef>
+    <ResponseMessageIdentifier>07b7ed9e-1e18-4bc7-b9c5-ebdc0e290f32</ResponseMessageIdentifier>
+    <RequestMessageRef>872710b8-2800-472e-a0ae-ecfeac99961d</RequestMessageRef>
+    <Status>true</Status>
+    <StopMonitoringDelivery version="2.0">
+      <ResponseTimestamp>2026-12-15T17:15:11.218234849+01:00</ResponseTimestamp>
+      <SubscriptionRef>opendata</SubscriptionRef>
+      <RequestMessageRef>872710b8-2800-472e-a0ae-ecfeac99961d</RequestMessageRef>
+      <Status>true</Status>
+      <MonitoredStopVisit>
+        <RecordedAtTime>2026-12-15T17:11:23.663387453+01:00</RecordedAtTime>
+        <ItemIdentifier>2-MICH1-A-2026-12-15T17:19+01:00[Europe/Paris]</ItemIdentifier>
+        <MonitoringRef>FR_NAOLIB:Quay:171</MonitoringRef>
+        <MonitoredVehicleJourney>
+          <LineRef>FR_NAOLIB:Line:2:LOC</LineRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>any</DataFrameRef>
+            <DatedVehicleJourneyRef>FR_NAOLIB:VehicleJourney:49949281-CR_26_27-HW27BE11-Lu-Ma-Je-00-1101000:LOC</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <VehicleMode>tram</VehicleMode>
+          <PublishedLineName xml:lang="fr">Orvault Grand Val - Gare de Pont Rousseau</PublishedLineName>
+          <DirectionName>A</DirectionName>
+          <DestinationRef>FR_NAOLIB:Quay:497</DestinationRef>
+          <DestinationName xml:lang="fr">Orvault Grand Val</DestinationName>
+          <VehicleJourneyName xml:lang="fr">Orvault Grand Val</VehicleJourneyName>
+          <FirstOrLastJourney>unspecified</FirstOrLastJourney>
+          <Monitored>true</Monitored>
+          <MonitoredCall>
+            <StopPointRef>FR_NAOLIB:Quay:171</StopPointRef>
+            <Order>23</Order>
+            <StopPointName xml:lang="fr">Michelet - Sciences</StopPointName>
+            <DestinationDisplay xml:lang="fr">Orvault Grand Val</DestinationDisplay>
+            <AimedArrivalTime>2026-12-15T17:19:00+01:00</AimedArrivalTime>
+            <ExpectedArrivalTime>2026-12-15T17:19:05+01:00</ExpectedArrivalTime>
+            <ArrivalStatus>delayed</ArrivalStatus>
+            <AimedDepartureTime>2026-12-15T17:19:00+01:00</AimedDepartureTime>
+            <ExpectedDepartureTime>2026-12-15T17:19:05+01:00</ExpectedDepartureTime>
+          </MonitoredCall>
+        </MonitoredVehicleJourney>
+      </MonitoredStopVisit>
+      <MonitoredStopVisit>
+        <RecordedAtTime>2026-12-15T17:13:23.675549132+01:00</RecordedAtTime>
+        <ItemIdentifier>2-MICH1-A-2026-12-15T17:27+01:00[Europe/Paris]</ItemIdentifier>
+        <MonitoringRef>FR_NAOLIB:Quay:171</MonitoringRef>
+        <MonitoredVehicleJourney>
+          <LineRef>FR_NAOLIB:Line:2:LOC</LineRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>any</DataFrameRef>
+            <DatedVehicleJourneyRef>FR_NAOLIB:VehicleJourney:49949215-CR_26_27-HW27BE11-Lu-Ma-Je-00-1101000:LOC</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <VehicleMode>tram</VehicleMode>
+          <PublishedLineName xml:lang="fr">Orvault Grand Val - Gare de Pont Rousseau</PublishedLineName>
+          <DirectionName>A</DirectionName>
+          <DestinationRef>FR_NAOLIB:Quay:497</DestinationRef>
+          <DestinationName xml:lang="fr">Orvault Grand Val</DestinationName>
+          <VehicleJourneyName xml:lang="fr">Orvault Grand Val</VehicleJourneyName>
+          <FirstOrLastJourney>unspecified</FirstOrLastJourney>
+          <Monitored>true</Monitored>
+          <MonitoredCall>
+            <StopPointRef>FR_NAOLIB:Quay:171</StopPointRef>
+            <Order>23</Order>
+            <StopPointName xml:lang="fr">Michelet - Sciences</StopPointName>
+            <DestinationDisplay xml:lang="fr">Orvault Grand Val</DestinationDisplay>
+            <AimedArrivalTime>2026-12-15T17:27:00+01:00</AimedArrivalTime>
+            <ExpectedArrivalTime>2026-12-15T17:29:06+01:00</ExpectedArrivalTime>
+            <ArrivalStatus>delayed</ArrivalStatus>
+            <AimedDepartureTime>2026-12-15T17:27:00+01:00</AimedDepartureTime>
+            <ExpectedDepartureTime>2026-12-15T17:29:06+01:00</ExpectedDepartureTime>
+          </MonitoredCall>
+        </MonitoredVehicleJourney>
+      </MonitoredStopVisit>
+      <MonitoredStopVisit>
+        <RecordedAtTime>2026-12-15T17:07:02.636064034+01:00</RecordedAtTime>
+        <ItemIdentifier>2-MICH1-A-2026-12-15T17:23+01:00[Europe/Paris]</ItemIdentifier>
+        <MonitoringRef>FR_NAOLIB:Quay:171</MonitoringRef>
+        <MonitoredVehicleJourney>
+          <LineRef>FR_NAOLIB:Line:2:LOC</LineRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>any</DataFrameRef>
+            <DatedVehicleJourneyRef>FR_NAOLIB:VehicleJourney:49949214-CR_26_27-HW27BE11-Lu-Ma-Je-00-1101000:LOC</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <VehicleMode>tram</VehicleMode>
+          <PublishedLineName xml:lang="fr">Orvault Grand Val - Gare de Pont Rousseau</PublishedLineName>
+          <DirectionName>A</DirectionName>
+          <DestinationRef>FR_NAOLIB:Quay:497</DestinationRef>
+          <DestinationName xml:lang="fr">Orvault Grand Val</DestinationName>
+          <VehicleJourneyName xml:lang="fr">Orvault Grand Val</VehicleJourneyName>
+          <FirstOrLastJourney>unspecified</FirstOrLastJourney>
+          <Monitored>true</Monitored>
+          <MonitoredCall>
+            <StopPointRef>FR_NAOLIB:Quay:171</StopPointRef>
+            <Order>23</Order>
+            <StopPointName xml:lang="fr">Michelet - Sciences</StopPointName>
+            <DestinationDisplay xml:lang="fr">Orvault Grand Val</DestinationDisplay>
+            <AimedArrivalTime>2026-12-15T17:23:00+01:00</AimedArrivalTime>
+            <ExpectedArrivalTime>2026-12-15T17:24:41+01:00</ExpectedArrivalTime>
+            <ArrivalStatus>delayed</ArrivalStatus>
+            <AimedDepartureTime>2026-12-15T17:23:00+01:00</AimedDepartureTime>
+            <ExpectedDepartureTime>2026-12-15T17:24:41+01:00</ExpectedDepartureTime>
+          </MonitoredCall>
+        </MonitoredVehicleJourney>
+      </MonitoredStopVisit>
+      <MonitoredStopVisit>
+        <RecordedAtTime>2026-12-15T17:15:03.686757762+01:00</RecordedAtTime>
+        <ItemIdentifier>2-MICH1-A-2026-12-15T17:31+01:00[Europe/Paris]</ItemIdentifier>
+        <MonitoringRef>FR_NAOLIB:Quay:171</MonitoringRef>
+        <MonitoredVehicleJourney>
+          <LineRef>FR_NAOLIB:Line:2:LOC</LineRef>
+          <FramedVehicleJourneyRef>
+            <DataFrameRef>any</DataFrameRef>
+            <DatedVehicleJourneyRef>FR_NAOLIB:VehicleJourney:49949282-CR_26_27-HW27BE11-Lu-Ma-Je-00-1101000:LOC</DatedVehicleJourneyRef>
+          </FramedVehicleJourneyRef>
+          <VehicleMode>tram</VehicleMode>
+          <PublishedLineName xml:lang="fr">Orvault Grand Val - Gare de Pont Rousseau</PublishedLineName>
+          <DirectionName>A</DirectionName>
+          <DestinationRef>FR_NAOLIB:Quay:497</DestinationRef>
+          <DestinationName xml:lang="fr">Orvault Grand Val</DestinationName>
+          <VehicleJourneyName xml:lang="fr">Orvault Grand Val</VehicleJourneyName>
+          <FirstOrLastJourney>unspecified</FirstOrLastJourney>
+          <Monitored>true</Monitored>
+          <MonitoredCall>
+            <StopPointRef>FR_NAOLIB:Quay:171</StopPointRef>
+            <Order>23</Order>
+            <StopPointName xml:lang="fr">Michelet - Sciences</StopPointName>
+            <DestinationDisplay xml:lang="fr">Orvault Grand Val</DestinationDisplay>
+            <AimedArrivalTime>2026-12-15T17:31:00+01:00</AimedArrivalTime>
+            <ExpectedArrivalTime>2026-12-15T17:31:00+01:00</ExpectedArrivalTime>
+            <ArrivalStatus>onTime</ArrivalStatus>
+            <AimedDepartureTime>2026-12-15T17:31:00+01:00</AimedDepartureTime>
+            <ExpectedDepartureTime>2026-12-15T17:31:00+01:00</ExpectedDepartureTime>
+          </MonitoredCall>
+        </MonitoredVehicleJourney>
+      </MonitoredStopVisit>
+    </StopMonitoringDelivery>
+  </ServiceDelivery>
+</Siri>

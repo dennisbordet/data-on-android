@@ -4,25 +4,52 @@ import android.util.Log
 import com.dbordet.michelet.data.local.TimeInfoDao
 import com.dbordet.michelet.data.local.toDomain
 import com.dbordet.michelet.data.local.toEntityForStop
+import com.dbordet.michelet.data.siri.stopMonitoringRequest
+import com.dbordet.michelet.data.siri.toNextTimeInfo
+import com.dbordet.michelet.domain.FetchWaitingTimeResult
 import com.dbordet.michelet.domain.Stop
-import com.dbordet.michelet.domain.WaitingTimeRepository
 import com.dbordet.michelet.domain.TimeInfo
+import com.dbordet.michelet.domain.WaitingTimeRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import retrofit2.HttpException
+import java.io.IOException
+import java.time.Instant
+import kotlin.coroutines.cancellation.CancellationException
 
 class WaitingTimeRepositoryImpl(
     private val service: WaitingTimeService,
     private val timeInfoDao: TimeInfoDao,
 ) : WaitingTimeRepository {
-    override suspend fun getServerWaitingTime(stop: Stop): TimeInfo {
-        try {
-            return service.getWaitingTime(stop.id).toModel()
+    override suspend fun getServerWaitingTime(stop: Stop): FetchWaitingTimeResult {
+        val now = Instant.now()
+        return try {
+            val response = service.getStopMonitoring(stopMonitoringRequest(stop.id, now))
+
+            if (response.serviceDelivery.stopMonitoringDeliveries.any { !it.status }) {
+                return FetchWaitingTimeResult.ServerError(code = null)
+            }
+
+            when (val timeInfo = response.toNextTimeInfo(now)) {
+                null -> FetchWaitingTimeResult.NoDeparture
+                else -> FetchWaitingTimeResult.Success(timeInfo)
+            }
+        } catch (exception: CancellationException) {
+            throw exception // ne jamais avaler l'annulation d'une coroutine
+        } catch (exception: HttpException) {
+            Log.e(TAG, "HTTP error ${exception.code()}", exception)
+            if (exception.code() == 429) {
+                FetchWaitingTimeResult.TooManyRequests
+            } else {
+                FetchWaitingTimeResult.ServerError(exception.code())
+            }
+        } catch (exception: IOException) {
+            Log.e(TAG, "Network error", exception)
+            FetchWaitingTimeResult.NetworkError
         } catch (exception: Exception) {
-            Log.e("WaitingTimeRepository", "Error fetching waiting time", exception)
-            return TimeInfo(
-                time = "5 min",
-                terminus = "Michelet",
-            )
+            // XML invalide (xmlutil / kotlinx.serialization) ou date illisible (DateTimeParseException)
+            Log.e(TAG, "Invalid response", exception)
+            FetchWaitingTimeResult.InvalidResponse
         }
     }
 
@@ -39,13 +66,8 @@ class WaitingTimeRepositoryImpl(
     override suspend fun saveTimeInfo(timeInfo: TimeInfo) {
         timeInfoDao.insertTimeInfo(timeInfo.toEntityForStop())
     }
-}
 
-private fun List<WaitingTimeDTO>.toModel(): TimeInfo {
-    return this.first().let { firstWaitingTime ->
-        TimeInfo(
-            time = firstWaitingTime.temps,
-            terminus = firstWaitingTime.terminus,
-        )
+    private companion object {
+        const val TAG = "WaitingTimeRepository"
     }
 }

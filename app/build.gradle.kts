@@ -67,6 +67,8 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.kotlinx.serialization)
     implementation(libs.kotlinx.serialization.json)
+    // xml (SIRI)
+    implementation(libs.xmlutil.serialization)
 
 
 
